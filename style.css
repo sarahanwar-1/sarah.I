@@ -920,3 +920,9 @@ h3 { font-size: 22px; letter-spacing: -.02em; }
   transition: transform .8s var(--ease);
 }
 @media (hover: hover) { .project-card:hover .travel-cover-layout { transform: scale(1.03); } }
+
+
+/* Nova Dental: preserve the complete widescreen project screenshot. */
+.project-media:has(.dental-cover) { background: #3c7497; }
+.project-media img.dental-cover { object-fit: contain; object-position: center; scale: 1; animation: none; }
+@media (hover: hover) { .project-card:hover .project-media img.dental-cover { transform: none; } }

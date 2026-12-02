@@ -1,8 +1,7 @@
-PORTFOLIO PROJECT UPDATE
+PORTFOLIO — NOVA DENTAL UPDATE
 
-Upload index.html, style.css, and clinic.webp to your existing repository root. chatling-frame.html is included unchanged from the latest provided portfolio version. Keep your existing script.js, all other images, CNAME, robots.txt, sitemap.xml, and other files. No new folders needed.
+If the previous TravelPro and Nova Clinic update is already published, replace index.html, style.css and dentist.webp in your existing GitHub repository root. If not, also replace clinic.webp. The unchanged chatling-frame.html is included for convenience. Keep your existing script.js, images, CNAME, robots.txt, sitemap.xml and all other files. No new folders needed.
 
-TravelPro: both project links point to /TravelPro/. The cover is a recreation of the new hero using its original remote photo, fallback artwork and headline; not an actual captured screenshot. The old travel.webp is no longer used by this card, but can remain in the repo.
-Nova Clinic: exact uploaded screenshot copied to clinic.webp; existing Clinic URL retained.
+Both dental card links now use https://sarahanwar-1.github.io/denticlinic/. The cover is your supplied screenshot converted to WebP. The card description identifies the enquiry form as a demo. TravelPro and Nova Clinic updates are retained; the TravelPro cover remains a recreation from the previous update. The responsive chatbot code is unchanged.
 
-Commit changes, check GitHub Pages deployment and hard refresh. Live site and live chatbot not tested here.
+Commit changes, check GitHub Pages deployment, then hard refresh. HTML link and file checks completed; live portfolio and chatbot not tested.
