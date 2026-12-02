@@ -1,23 +1,44 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>AI assistant</title>
-<style>
-html,body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:white; }
-#chtl-inline-bot { width:100%; height:100%; overflow:hidden; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>AI assistant</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #fff; }
+    #chtl-inline-bot { width: 100%; height: 100%; overflow: hidden; }
+    /* Force the embedded iframe to fill the available space, not a default height. */
+    #chtl-inline-bot iframe {
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      border: 0 !important;
+      margin: 0 !important;
+    }
+    #chtl-inline-bot > div:has(iframe) { width: 100% !important; height: 100% !important; min-height: 0 !important; max-height: none !important; }
+  </style>
 </head>
 <body>
-<script>window.chtlConfig = { chatbotId: "3323435537", display: "page_inline" };</script>
-<div id="chtl-inline-bot" style="width:100%; height:100%;"></div>
-<script async data-id="3323435537" data-display="page_inline" id="chtl-script" type="text/javascript" src="https://chatling.ai/js/embed.js"></script>
-<script>
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && window.parent !== window) window.parent.postMessage('portfolio-chat-close', location.origin);
-});
-</script>
+  <script>window.chtlConfig = { chatbotId: "3323435537", display: "page_inline" };</script>
+  <div id="chtl-inline-bot" style="width:100%;height:100%;"></div>
+  <script>
+    // Supply a real pixel height before Chatling reads the inline configuration.
+    // Keep it synchronized if the outer panel changes size.
+    const container = document.getElementById('chtl-inline-bot');
+    function syncChatSize() {
+      const height = document.documentElement.clientHeight;
+      if (height > 0) container.style.height = height + 'px';
+    }
+    syncChatSize();
+    window.addEventListener('resize', syncChatSize);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && window.parent !== window) window.parent.postMessage('portfolio-chat-close', location.origin);
+    });
+  </script>
+  <script async data-id="3323435537" data-display="page_inline" id="chtl-script" type="text/javascript" src="https://chatling.ai/js/embed.js"></script>
 </body>
 </html>
