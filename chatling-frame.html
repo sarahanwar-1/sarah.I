@@ -1,22 +1,42 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>AI assistant</title>
-  <style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff}iframe{border:0}</style>
-  <script>
-    window.chtlConfig = {
-      chatbotId: "3323435537",
-      displayType: "fullscreen",
-      chatIconVisible: false
-    };
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && window.parent !== window) window.parent.postMessage('portfolio-chat-close', location.origin);
-    });
-  </script>
-  <script async data-id="3323435537" id="chtl-script" type="text/javascript" src="https://chatling.ai/js/embed.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>AI Assistant</title>
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: white;
+        }
+    </style>
 </head>
-<body></body>
+
+<body>
+
+    <script>
+        window.chtlConfig = {
+            chatbotId: "3323435537",
+            displayType: "page_inline",
+            chatIconVisible: false
+        };
+    </script>
+
+    <script
+        async
+        data-id="3323435537"
+        id="chtl-script"
+        type="text/javascript"
+        src="https://chatling.ai/js/embed.js">
+    </script>
+
+</body>
 </html>
