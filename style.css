@@ -893,3 +893,30 @@ h3 { font-size: 22px; letter-spacing: -.02em; }
     z-index: 1002;
   }
 }
+
+
+/* Updated project covers only. Keep the full Nova screenshot visible. */
+.project-media:has(.nova-cover) { background: #0b202b; }
+.project-media img.nova-cover { object-fit: contain; object-position: center; scale: 1; animation: none; }
+/* TravelPro cover recreation using the current project's original hero photo
+   and its own SVG fallback, rather than the old Travel-Application screenshot. */
+.travel-cover {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #155769;
+}
+.travel-cover-layout {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background:
+    linear-gradient(90deg, rgba(4,33,46,.91) 0%, rgba(4,42,55,.78) 39%, rgba(5,49,57,.26) 76%, rgba(4,43,57,.2) 100%),
+    url("https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=2200&q=85") center/cover no-repeat,
+    url("https://sarahanwar-1.github.io/TravelPro/assets/ocean-hero.svg") center/cover no-repeat,
+    linear-gradient(145deg, #144c64, #419e9b 65%, #b2d7c1);
+  transition: transform .8s var(--ease);
+}
+@media (hover: hover) { .project-card:hover .travel-cover-layout { transform: scale(1.03); } }
