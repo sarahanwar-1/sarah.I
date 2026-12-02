@@ -881,3 +881,37 @@ h3 { font-size: 22px; letter-spacing: -.02em; }
     height: min(420px, calc(var(--chat-visible-height, 100dvh) * .6), calc(var(--chat-visible-height, 100dvh) - 100px - env(safe-area-inset-bottom, 0px)));
   }
 }
+
+
+
+/* Compact chat window: only affects the chatbot. */
+.portfolio-chat-panel {
+  --chat-gap: 12px;
+  --chat-bottom: calc(76px + env(safe-area-inset-bottom, 0px) + var(--chat-keyboard-offset, 0px));
+  box-sizing: border-box;
+  right: calc(var(--chat-right-offset, 0px) + max(var(--chat-gap), env(safe-area-inset-right, 0px)));
+  bottom: var(--chat-bottom);
+  width: min(380px, calc(var(--chat-visible-width, 100vw) - 32px));
+  max-width: calc(100vw - 32px);
+  height: min(520px, 65vh, calc(var(--chat-visible-height, 100vh) - 92px - env(safe-area-inset-bottom, 0px)));
+  min-width: 0;
+  min-height: 0;
+}
+.portfolio-chat-toggle {
+  right: calc(var(--chat-right-offset, 0px) + max(12px, env(safe-area-inset-right, 0px)));
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px) + var(--chat-keyboard-offset, 0px));
+  width: 52px;
+  height: 52px;
+}
+@media (max-width: 768px) {
+  .portfolio-chat-panel {
+    width: min(350px, 88vw, calc(var(--chat-visible-width, 100vw) - 32px));
+    height: min(420px, 55vh, calc(var(--chat-visible-height, 100vh) - 92px - env(safe-area-inset-bottom, 0px)));
+  }
+  @supports (height: 1dvh) {
+    .portfolio-chat-panel { height: min(420px, 55dvh, calc(var(--chat-visible-height, 100dvh) - 92px - env(safe-area-inset-bottom, 0px))); }
+  }
+}
+@media (max-height: 320px) {
+  .portfolio-chat-panel { bottom: calc(8px + var(--chat-keyboard-offset, 0px)); height: min(65vh, calc(var(--chat-visible-height, 100vh) - 16px)); z-index: 1002; }
+}

@@ -12,8 +12,6 @@
   <!-- Light / dark: runs before the page paints so there is no flash. DEFAULT can be 'light', 'dark' or 'system' (follow the visitor's device on a first visit). -->
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f8edf2">
-  <script> window.chtlConfig = { chatbotId: "3323435537" } </script>
-<script async data-id="3323435537" id="chtl-script" type="text/javascript" src="https://chatling.ai/js/embed.js"></script>
   <script>
     (function () {
       var DEFAULT = 'light';
@@ -51,9 +49,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400;1,500;1,700;1,800&family=Instrument+Serif:ital@0;1&display=swap">
-  <link rel="stylesheet" href="./style.css">
-<script src="./script.js" defer></script>
-
+  <link rel="stylesheet" href="./style.css?v=5">
+  <script src="./script.js" defer></script>
 
   <!-- Structured data: tells search engines who you are, what you offer and the questions you answer -->
   <script type="application/ld+json">
@@ -383,7 +380,7 @@
       <span>AI assistant</span>
       <button id="portfolio-chat-close" type="button" aria-label="Close chat">&times;</button>
     </div>
-    <iframe id="portfolio-chat-frame" title="Chat with my AI assistant" data-src="chatling-frame.html" allow="microphone"></iframe>
+    <iframe id="portfolio-chat-frame" title="Chat with my AI assistant" data-src="./chatling-frame.html?v=5" allow="microphone"></iframe>
   </aside>
   <button id="portfolio-chat-toggle" class="portfolio-chat-toggle" type="button" aria-label="Open chat" aria-expanded="false" aria-controls="portfolio-chat-panel">
     <svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2.1-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 10h9M8 14h6"/></svg>
@@ -400,8 +397,14 @@
         const height = viewport ? viewport.height : window.innerHeight;
         const offset = viewport ? viewport.offsetTop : 0;
         const bottom = Math.max(0, window.innerHeight - height - offset);
-        panel.style.setProperty('--chat-visible-height', height + 'px');
-        panel.style.setProperty('--chat-keyboard-offset', bottom + 'px');
+        const width = Math.min(document.documentElement.clientWidth, viewport ? viewport.width : window.innerWidth);
+        const right = Math.max(0, document.documentElement.clientWidth - width - (viewport ? viewport.offsetLeft : 0));
+        for (const element of [panel, toggle]) {
+          element.style.setProperty('--chat-visible-width', width + 'px');
+          element.style.setProperty('--chat-visible-height', height + 'px');
+          element.style.setProperty('--chat-right-offset', right + 'px');
+          element.style.setProperty('--chat-keyboard-offset', bottom + 'px');
+        }
       }
       function setOpen(open) {
         if (open && !frame.hasAttribute('src')) frame.src = frame.dataset.src;
@@ -420,6 +423,7 @@
       window.addEventListener('message', event => {
         if (event.origin === location.origin && event.source === frame.contentWindow && event.data === 'portfolio-chat-close' && !panel.hidden) setOpen(false);
       });
+      updateViewport();
       window.addEventListener('resize', updateViewport);
       if (viewport) {
         viewport.addEventListener('resize', updateViewport);
