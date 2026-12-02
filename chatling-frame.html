@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
@@ -9,6 +10,10 @@
     <title>AI Assistant</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         html, body {
             margin: 0;
             padding: 0;
@@ -16,6 +21,12 @@
             height: 100%;
             overflow: hidden;
             background: white;
+        }
+
+        #chtl-inline-bot {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
         }
     </style>
 </head>
@@ -25,19 +36,20 @@
     <script>
         window.chtlConfig = {
             chatbotId: "3323435537",
-            displayType: "page_inline",
-            chatIconVisible: false
+            display: "page_inline"
         };
     </script>
+
+    <div id="chtl-inline-bot"></div>
 
     <script
         async
         data-id="3323435537"
+        data-display="page_inline"
         id="chtl-script"
         type="text/javascript"
         src="https://chatling.ai/js/embed.js">
     </script>
-   
 
 </body>
 </html>
