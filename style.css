@@ -926,3 +926,85 @@ h3 { font-size: 22px; letter-spacing: -.02em; }
 .project-media:has(.dental-cover) { background: #3c7497; }
 .project-media img.dental-cover { object-fit: contain; object-position: center; scale: 1; animation: none; }
 @media (hover: hover) { .project-card:hover .project-media img.dental-cover { transform: none; } }
+
+
+/* ============================================================
+   BUTTON ALIGNMENT / HOVER FIX ONLY
+   Keeps the existing hero, header, colors and media queries.
+   ============================================================ */
+.button,
+.nav-contact {
+  min-height: 50px;
+  padding: 7px 11px;
+  gap: 10px;
+  justify-content: center;
+  text-align: center;
+  transform: none;
+  translate: none;
+  transition: background-color .25s ease, background-size .25s ease,
+              color .25s ease, border-color .25s ease;
+}
+
+/* Round arrow: perfectly centered, no rotation or movement. */
+.button span[aria-hidden="true"],
+.nav-contact span[aria-hidden="true"] {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  text-align: center;
+  transform: none;
+  translate: none;
+  transition: background-color .25s ease, color .25s ease;
+}
+
+.button:hover,
+.button:active,
+.nav-contact:hover,
+.nav-contact:active,
+.button:hover span[aria-hidden="true"],
+.button:active span[aria-hidden="true"],
+.nav-contact:hover span[aria-hidden="true"],
+.nav-contact:active span[aria-hidden="true"] {
+  transform: none;
+  translate: none;
+}
+
+/* Keep the existing color-on-hover behavior, but no jumping shadows. */
+.button-primary:hover,
+.nav-contact:hover {
+  background: linear-gradient(rgba(0, 0, 0, .06), rgba(0, 0, 0, .06)), var(--btn-bg);
+  box-shadow: 0 10px 28px -12px rgba(var(--accent-rgb), .75),
+              inset 0 1px 0 rgba(255, 255, 255, .45);
+}
+
+/* Smaller header CTA, consistent centered label and circle. */
+.main-nav .nav-contact {
+  min-height: 44px;
+  padding: 6px 10px;
+  gap: 10px;
+  justify-content: center;
+  text-align: center;
+  max-width: 100%;
+}
+.main-nav .nav-contact span[aria-hidden="true"] {
+  width: 32px;
+  height: 32px;
+  font-size: 15px;
+}
+
+/* Existing mobile layouts stay the same; only center button contents. */
+.hero-actions .button,
+.contact-intro .button,
+.booking-open {
+  justify-content: center;
+  padding: 7px 11px;
+}
+
+/* Contact action links also keep their position on hover. */
+.contact-link:hover { padding-left: 0; }
+.contact-link:hover span:last-child { transform: none; }
