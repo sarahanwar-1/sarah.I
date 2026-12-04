@@ -926,8 +926,6 @@ h3 { font-size: 22px; letter-spacing: -.02em; }
 .project-media:has(.dental-cover) { background: #3c7497; }
 .project-media img.dental-cover { object-fit: contain; object-position: center; scale: 1; animation: none; }
 @media (hover: hover) { .project-card:hover .project-media img.dental-cover { transform: none; } }
-
-
 /* ============================================================
    BUTTON ALIGNMENT / HOVER FIX ONLY
    Keeps the existing hero, header, colors and media queries.
@@ -1008,3 +1006,74 @@ h3 { font-size: 22px; letter-spacing: -.02em; }
 /* Contact action links also keep their position on hover. */
 .contact-link:hover { padding-left: 0; }
 .contact-link:hover span:last-child { transform: none; }
+
+/* ============================================================
+   MOBILE CTA BUTTONS — CENTER TEXT, ANCHOR ARROW TO RIGHT
+   Only button alignment changes. Original colors, layout,
+   hero, navbar structure, and earlier responsive rules remain.
+   ============================================================ */
+@media (max-width: 560px) {
+  .hero-actions .button,
+  .contact-intro .button,
+  .booking-open {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 52px;
+    padding: 8px 50px; /* equal sides keep the label truly centered */
+    text-align: center;
+    white-space: normal;
+  }
+
+  .hero-actions .button > span[aria-hidden="true"],
+  .contact-intro .button > span[aria-hidden="true"],
+  .booking-open > span[aria-hidden="true"] {
+    position: absolute;
+    top: calc(50% - 18px); /* centered without hover transforms */
+    right: 8px;
+    left: auto;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+    transform: none;
+    translate: none;
+  }
+}
+
+/* Same right-aligned arrow and independently centered label
+   in the open mobile navigation's Let's talk button. */
+@media (max-width: 860px) {
+  .main-nav .nav-contact {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 52px;
+    padding: 8px 54px;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .main-nav .nav-contact > span[aria-hidden="true"] {
+    position: absolute;
+    top: calc(50% - 20px);
+    right: 7px;
+    left: auto;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+    transform: none;
+    translate: none;
+  }
+}
